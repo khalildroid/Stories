@@ -13,7 +13,6 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Configure Tailwind theme tokens and class-based dark mode
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -45,7 +44,6 @@
 
   <!-- Subtle Anime / Manga Zine Styling -->
   <style id="custom-styles">
-    /* Halftone dot backdrop like classic manga print */
     .bg-halftone {
       background-image: radial-gradient(rgba(244, 63, 135, 0.12) 1.4px, transparent 1.4px);
       background-size: 20px 20px;
@@ -55,7 +53,6 @@
       background-size: 20px 20px;
     }
 
-    /* Crisp manga card outlines and hard drop shadows */
     .manga-card {
       border: 2.5px solid #1e1b4b;
       box-shadow: 5px 5px 0 #1e1b4b;
@@ -73,7 +70,6 @@
       box-shadow: 7px 7px 0 rgba(244, 63, 135, 0.55);
     }
 
-    /* Tactile anime buttons */
     .manga-btn {
       border: 2.5px solid #1e1b4b;
       box-shadow: 3px 3px 0 #1e1b4b;
@@ -83,25 +79,23 @@
       border: 2.5px solid rgba(255, 255, 255, 0.28);
       box-shadow: 3px 3px 0 rgba(244, 63, 135, 0.45);
     }
-    .manga-btn:hover {
+    .manga-btn:hover:not(:disabled) {
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 #1e1b4b;
     }
-    .dark .manga-btn:hover {
+    .dark .manga-btn:hover:not(:disabled) {
       box-shadow: 4px 4px 0 rgba(244, 63, 135, 0.65);
     }
-    .manga-btn:active {
+    .manga-btn:active:not(:disabled) {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0 #1e1b4b;
     }
 
-    /* Subtle halftone texture inside cover headers */
     .cover-dots {
       background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px);
       background-size: 16px 16px;
     }
 
-    /* Smooth pop-in animation */
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.95) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -110,7 +104,6 @@
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Soft floating bob animation */
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -119,7 +112,6 @@
       animation: floatSoft 3.6s ease-in-out infinite;
     }
 
-    /* Smooth scroll and overflow safety */
     html {
       scroll-behavior: smooth;
     }
@@ -127,7 +119,6 @@
       overflow-x: hidden;
     }
 
-    /* Fullscreen petal canvas sits behind content and never blocks clicks */
     #petalCanvas {
       position: fixed;
       inset: 0;
@@ -145,13 +136,11 @@
   <canvas id="petalCanvas" aria-hidden="true"></canvas>
 
   <!-- ==================== 18+ WARNING GATE OVERLAY ==================== -->
-  <!-- Appears before entering the site so readers confirm they are 18+ -->
   <div id="ageGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/85 dark:bg-black/85 backdrop-blur-md">
     <div id="ageGateCard" class="manga-card animate-pop w-full max-w-md rounded-3xl bg-white dark:bg-ink-card p-6 sm:p-8 text-center space-y-5 relative overflow-hidden">
-      <!-- Decorative top stripe -->
       <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-sakura-400 via-rose-500 to-purple-500"></div>
 
-      <!-- Prompt State (default) -->
+      <!-- Prompt State -->
       <div id="ageGatePrompt" class="space-y-4 pt-2">
         <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-rose-500 to-sakura-500 text-white font-display font-bold text-3xl border-[3px] border-ink shadow-[4px_4px_0_#1e1b4b] animate-float">
           18+
@@ -191,7 +180,7 @@
         </p>
       </div>
 
-      <!-- Exit State (shown if someone clicks Under 18 — Leave) -->
+      <!-- Exit State -->
       <div id="ageGateDenied" class="hidden space-y-4 pt-3">
         <div class="text-5xl">🌸</div>
         <h2 class="font-display font-bold text-2xl">Thanks for stopping by!</h2>
@@ -218,12 +207,12 @@
     </div>
   </div>
 
-  <!-- ==================== READING PROGRESS BAR (reader view) ==================== -->
+  <!-- ==================== READING PROGRESS BAR ==================== -->
   <div id="progressBarWrap" class="hidden fixed top-0 left-0 right-0 h-1.5 bg-sakura-100/70 dark:bg-white/10 z-40">
     <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-sakura-400 via-rose-500 to-purple-500 transition-all duration-100"></div>
   </div>
 
-  <!-- ==================== MAIN SITE SHELL (Hidden until 18+ accepted) ==================== -->
+  <!-- ==================== MAIN SITE SHELL ==================== -->
   <div id="appShell" class="relative z-10 min-h-screen flex flex-col" aria-hidden="true">
 
     <!-- Clean Sticky Header -->
@@ -232,7 +221,6 @@
         <!-- Brand / Home Button -->
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer">
           <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sakura-400 to-purple-500 border-2 border-ink dark:border-white/30 shadow-[2px_2px_0_#1e1b4b] flex items-center justify-center shrink-0">
-            <!-- Inline SVG Sakura Blossom -->
             <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
               <circle cx="16" cy="9" r="5" fill="#fff5f8" />
               <circle cx="22.5" cy="14" r="5" fill="#ffe4ee" />
@@ -245,7 +233,14 @@
           <span class="leading-tight">
             <span id="headerTitle" class="block font-display font-bold text-lg sm:text-xl tracking-tight group-hover:text-sakura-500 transition">
               KiraTales
-        <!-- Minimal Right Controls (Owner shortcut when unlocked, Petals toggle & Dark/Light toggle) -->
+            </span>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sakura-500 dark:text-pink-300">
+              18+ Read-Only Shelf
+            </span>
+          </span>
+        </button>
+
+        <!-- Minimal Right Controls -->
         <div class="flex items-center gap-2">
           <button
             id="ownerActivePill"
@@ -296,7 +291,6 @@
               A cozy, read-only anime corner for my stories &amp; late-night ideas. Just pick a card below and enjoy reading!
             </p>
           </div>
-          <!-- Cute inline SVG Moon & Book Emblem -->
           <div class="hidden sm:flex items-center justify-center w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-sm border-2 border-white/40 shrink-0 animate-float">
             <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none" aria-hidden="true">
               <path d="M10 18C18 14 27 16 32 22C37 16 46 14 54 18V48C46 44 37 46 32 52C27 46 18 44 10 48V18Z" fill="#fff5f8" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round" />
@@ -308,8 +302,14 @@
         </div>
       </section>
 
+      <!-- Loading State (shown while fetching live stories.json) -->
+      <section id="loadingStories" class="hidden manga-card rounded-3xl bg-white dark:bg-ink-card p-10 text-center space-y-2">
+        <div class="text-4xl animate-float inline-block">🌸</div>
+        <p class="font-display font-bold text-lg">Loading stories...</p>
+      </section>
+
       <!-- Simple Search + Genre Filter Row -->
-      <section id="filterBarWrap" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section id="filterBarWrap" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div id="tagFilterBar" class="flex flex-wrap items-center gap-2"></div>
         <div class="relative w-full sm:w-60 shrink-0">
           <input
@@ -337,7 +337,7 @@
         </button>
       </section>
 
-      <!-- Empty Shelf State (shown when no stories have been posted yet) -->
+      <!-- Empty Shelf State -->
       <section id="noStoriesYet" class="hidden manga-card rounded-3xl bg-white dark:bg-ink-card p-10 sm:p-12 text-center space-y-3">
         <div class="text-5xl animate-float inline-block">📖</div>
         <h3 class="font-display font-bold text-2xl">No stories posted yet</h3>
@@ -355,7 +355,6 @@
     <!-- ==================== VIEW 2: SIMPLE STORY READER ==================== -->
     <main id="readerView" class="hidden flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 space-y-6">
 
-      <!-- Reader Top Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <button
           id="backToShelfBtn"
@@ -365,7 +364,6 @@
           <span>← Back to Stories</span>
         </button>
 
-        <!-- Text Size Controls -->
         <div class="flex items-center gap-1.5 bg-white dark:bg-ink-card p-1 rounded-xl border-2 border-ink/15 dark:border-white/15">
           <button id="fontMinusBtn" type="button" class="w-9 h-9 rounded-lg hover:bg-sakura-50 dark:hover:bg-white/10 font-display font-bold text-sm cursor-pointer" aria-label="Smaller text">A−</button>
           <span id="fontSizeLabel" class="text-xs font-extrabold w-10 text-center opacity-70">100%</span>
@@ -373,7 +371,6 @@
         </div>
       </div>
 
-      <!-- Story Cover Card -->
       <article class="manga-card rounded-3xl overflow-hidden bg-white dark:bg-ink-card">
         <div id="readerCover" class="relative p-6 sm:p-10 text-white bg-gradient-to-br from-sakura-400 to-indigo-600">
           <div class="cover-dots absolute inset-0 opacity-60 pointer-events-none"></div>
@@ -390,10 +387,8 @@
           </div>
         </div>
 
-        <!-- Clean Story Text Area -->
         <div id="readerBody" class="p-6 sm:p-10 space-y-5 leading-8 text-ink dark:text-slate-100"></div>
 
-        <!-- End of Story Sign-Off -->
         <div class="px-6 sm:px-10 pb-8 pt-2 text-center">
           <div class="border-t-2 border-dashed border-ink/15 dark:border-white/15 pt-6 space-y-1">
             <div class="text-xl">✦</div>
@@ -403,7 +398,6 @@
         </div>
       </article>
 
-      <!-- Previous / Next Story Navigation -->
       <nav class="flex flex-wrap items-center justify-between gap-3">
         <button id="prevStoryBtn" type="button" class="manga-btn rounded-xl bg-white dark:bg-ink-card font-display font-bold text-sm px-4 py-2.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
           ← Previous Story
@@ -433,7 +427,6 @@
   <!-- ==================== OWNER WRITING GUI MODAL ==================== -->
   <div id="ownerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-ink/80 dark:bg-black/80 backdrop-blur-sm">
     <div class="manga-card animate-pop w-full max-w-2xl max-h-[92vh] rounded-3xl bg-white dark:bg-ink-card flex flex-col overflow-hidden relative">
-      <!-- Top Decorative Bar -->
       <div class="h-2 w-full bg-gradient-to-r from-sakura-400 via-rose-500 to-purple-500 shrink-0"></div>
 
       <!-- Modal Header -->
@@ -454,13 +447,13 @@
       <!-- Scrollable Body -->
       <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
 
-        <!-- VIEW A: First-Time PIN Setup -->
+        <!-- VIEW A: First-Time Device PIN Setup -->
         <div id="ownerSetupView" class="hidden max-w-sm mx-auto py-4 space-y-4 text-center">
           <div class="text-4xl">✨</div>
           <div class="space-y-1">
-            <h3 class="font-display font-bold text-xl">Create Your Owner PIN</h3>
+            <h3 class="font-display font-bold text-xl">Set Your Writer PIN</h3>
             <p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 leading-relaxed">
-              This locks the writing GUI so only you can access it. Remember to download your updated <code class="px-1 py-0.5 rounded bg-sakura-100 dark:bg-white/10 text-ink dark:text-pink-200">index.html</code> after saving!
+              This locks the writer screen on this device. Next, you can connect GitHub once so every story publishes automatically!
             </p>
           </div>
           <div class="space-y-3 text-left">
@@ -482,7 +475,7 @@
             Save PIN &amp; Open Writer
           </button>
           <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 leading-relaxed">
-            Note: Because GitHub Pages is static HTML, this PIN hides the editor UI rather than encrypting your public stories.
+            Real write security comes from your GitHub token, which stays strictly inside your own browser.
           </p>
         </div>
 
@@ -514,39 +507,107 @@
         <!-- VIEW C: Owner Story Writer Studio -->
         <div id="ownerStudioView" class="hidden space-y-5">
 
-          <!-- Unsaved / GitHub Publishing Banner -->
-          <div class="rounded-2xl bg-sakura-50 dark:bg-ink-night border-2 border-sakura-300/60 dark:border-sakura-400/30 p-4 space-y-3">
+          <!-- LIVE GITHUB AUTO-PUBLISH BAR -->
+          <div id="ghStatusCard" class="rounded-2xl bg-sakura-50 dark:bg-ink-night border-2 border-sakura-300/70 dark:border-sakura-400/30 p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="font-display font-bold text-sm">Publish to GitHub Pages</span>
-                  <span id="ownerUnsavedBanner" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-ink text-[10px] font-extrabold uppercase tracking-wide">
-                    Unsaved Changes
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ghStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                  <span id="ghStatusTitle" class="font-display font-bold text-sm">Auto-Publish Not Connected</span>
+                  <span id="ownerPendingBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-ink text-[10px] font-extrabold uppercase tracking-wide">
+                    Pending Sync
                   </span>
                 </div>
-                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  Changes appear right away on this device. Download &amp; replace <code class="px-1 rounded bg-white dark:bg-white/10">index.html</code> in your GitHub repo so everyone sees them!
+                <p id="ghStatusSub" class="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  Connect GitHub once — then every story you post goes live automatically!
                 </p>
               </div>
-              <button id="exportHtmlBtn" type="button" class="manga-btn shrink-0 rounded-xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap">
-                📦 Download index.html
-              </button>
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button id="ghRetryPushBtn" type="button" class="hidden manga-btn rounded-xl bg-amber-400 text-ink font-display font-bold text-xs px-3 py-2 cursor-pointer whitespace-nowrap">
+                  🚀 Push Now
+                </button>
+                <button id="ghSyncBtn" type="button" class="hidden px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-display font-bold text-xs hover:border-sakura-400 cursor-pointer whitespace-nowrap">
+                  ↻ Sync
+                </button>
+                <button id="ghSetupToggleBtn" type="button" class="manga-btn rounded-xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-xs px-3.5 py-2 cursor-pointer whitespace-nowrap">
+                  ⚡ Connect GitHub
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible One-Time GitHub Connection Panel -->
+            <div id="ghConfigPanel" class="hidden pt-3 border-t-2 border-dashed border-ink/10 dark:border-white/10 space-y-3">
+              <div class="rounded-xl bg-white dark:bg-ink-card border-2 border-ink/10 dark:border-white/10 p-3 text-xs font-semibold text-slate-600 dark:text-slate-300 space-y-1">
+                <p class="font-display font-bold text-ink dark:text-white">One-Time Setup (takes ~1 minute):</p>
+                <ol class="list-decimal list-inside space-y-0.5 leading-relaxed">
+                  <li>Open GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+                  <li>Click <strong>Generate new token</strong> → choose <strong>Only select repositories</strong> → pick your stories repo.</li>
+                  <li>Under <strong>Permissions → Contents</strong>, pick <strong>Read and write</strong>, then copy the token.</li>
+                  <li>Paste it below — it saves <strong>only on this device</strong>, never in your public website!</li>
+                </ol>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="ghRepoInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">GitHub Repo (user/repo) *</label>
+                  <input id="ghRepoInput" type="text" placeholder="e.g. alex/my-stories" class="w-full px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold text-xs focus:outline-none focus:border-sakura-500" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="ghBranchInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">Branch</label>
+                    <input id="ghBranchInput" type="text" placeholder="main" value="main" class="w-full px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold text-xs focus:outline-none focus:border-sakura-500" />
+                  </div>
+                  <div>
+                    <label for="ghPathInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">File</label>
+                    <input id="ghPathInput" type="text" placeholder="stories.json" value="stories.json" class="w-full px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold text-xs focus:outline-none focus:border-sakura-500" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="ghTokenInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">GitHub Personal Access Token *</label>
+                <div class="flex gap-2">
+                  <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold text-xs focus:outline-none focus:border-sakura-500" />
+                  <button id="ghTokenShowBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card text-xs font-bold cursor-pointer">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <p id="ghConfigMsg" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl"></p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="ghDisconnectBtn" type="button" class="hidden px-3 py-2 rounded-xl border-2 border-rose-300/70 bg-white dark:bg-ink-card text-rose-600 dark:text-rose-300 font-display font-bold text-xs cursor-pointer">
+                  Disconnect
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                  <button id="ghCancelConfigBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-display font-bold text-xs cursor-pointer">
+                    Cancel
+                  </button>
+                  <button id="ghSaveConfigBtn" type="button" class="manga-btn rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-xs px-4 py-2 cursor-pointer">
+                    Save &amp; Connect
+                  </button>
+                </div>
+              </div>
             </div>
 
             <!-- Compact Extra Options -->
             <details class="text-xs">
               <summary class="font-bold text-sakura-600 dark:text-pink-300 cursor-pointer select-none py-0.5">
-                ⚙️ More options (Change PIN, Copy code, Reset)
+                ⚙️ Manual backup &amp; PIN settings
               </summary>
               <div class="pt-3 flex flex-wrap gap-2">
+                <button id="downloadJsonBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold hover:border-sakura-400 cursor-pointer">
+                  📄 Download stories.json
+                </button>
+                <button id="exportHtmlBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold hover:border-sakura-400 cursor-pointer">
+                  📦 Export index.html
+                </button>
                 <button id="copyDataBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold hover:border-sakura-400 cursor-pointer">
-                  📋 Copy Story Data
+                  📋 Copy JSON
                 </button>
                 <button id="changePinToggleBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-bold hover:border-sakura-400 cursor-pointer">
                   🔑 Change PIN
-                </button>
-                <button id="discardDraftsBtn" type="button" class="px-3 py-2 rounded-xl border-2 border-rose-300/70 bg-white dark:bg-ink-card text-rose-600 dark:text-rose-300 font-bold hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer">
-                  ↺ Discard Unsaved Local Edits
                 </button>
               </div>
               <div id="changePinPanel" class="hidden mt-3 p-3 rounded-xl bg-white dark:bg-ink-card border-2 border-ink/10 dark:border-white/15 space-y-2">
@@ -628,7 +689,7 @@
               <p id="storyFormError" class="hidden text-xs font-extrabold text-rose-500 bg-rose-50 dark:bg-rose-500/15 px-3 py-2 rounded-xl"></p>
 
               <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                <button id="storySubmitBtn" type="submit" class="manga-btn rounded-2xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-sm px-6 py-3 cursor-pointer">
+                <button id="storySubmitBtn" type="submit" class="manga-btn rounded-2xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-sm px-6 py-3 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
                   ✨ Post Story
                 </button>
                 <button id="clearStoryFormBtn" type="button" class="rounded-2xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-display font-bold text-sm px-4 py-3 hover:border-sakura-400 cursor-pointer">
@@ -661,7 +722,7 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script id="app-script">
     // =========================================================================
-    // ✏️ 1. CUSTOMIZE YOUR WEBSITE & 18+ WARNING RIGHT HERE
+    // ✏️ 1. CUSTOMIZE YOUR WEBSITE & 18+ WARNING
     // =========================================================================
     const SITE_SETTINGS = {
       siteTitle: 'KiraTales',
@@ -670,41 +731,34 @@
       authorName: 'Me',
       warningTitle: '18+ Content Warning',
       warningText: 'This website contains fictional stories that may include mature themes, strong language, or dark topics. Please confirm you are at least 18 years old before entering.',
+      // Optional: only needed if you use a custom domain instead of *.github.io
+      // Example: 'yourname/your-repo-name'
+      githubRepo: '',
+      storiesFile: 'stories.json',
     };
 
     // =========================================================================
-    // 📚 2. BAKED-IN OWNER PIN & STORIES (Auto-updated by the Owner GUI!)
-    // Use the "🔒 Owner" link in the footer to write, edit & export index.html
+    // 📚 2. OPTIONAL FALLBACK DATA (Stories now live in stories.json on GitHub!)
     // =========================================================================
     /*__DATA_START__*/
     const OWNER_CONFIG = {
-  "pinHash": "6d58aaac18dbe6ecfdeaca4b80e2325b"
-};
-    const BAKED_STORIES = [
-  {
-    "title": "A dream came true",
-    "tag": "REALITY",
-    "date": "Dec 25, 2026",
-    "color": "sakura",
-    "summary": "How a Girl lit the fire in me again",
-    "text": "Imagining what I would do with her if I met her will not make me horny; just the thought itself makes me lose control.  \nLooking her in the eyes, keeping eye contact, getting closer, starting to touch her face. Starting to kiss her slowly and passionately.\ninserting my tongue in her mouth, tasting her sweet saliva, then going down and starting to kiss her neck whilst my hand is touching her warm boobs, making her more sensitive, more wet, hearing her moan in my ear. And she starts to touch my dick, making it harder and harder, making me lose control even more. And I repay the favor by starting to touch her already wet pussy, then start to take off her clothes, looking at her face turning red. Her shyness mixed with her being horny makes me lose my control and start to kiss her again, then make her sit on her feet and pull my dick and make her to start touching it, slowly getting used to it . Then ask her to put it in her mouth as she starts to kiss it lick it like a lollipop i cant take it anymore i hold her by her hair and push my dick all the way in her mouth making her suffer to breath . then pull it out and spit in her mouth telling her that she is my little slut and that i lover her . then turn her around and looking at her wet pussy i cant resist not to eat it and maker moan and scream my name then hold her arms behind her back and insert it slowly at first until she gets used to it . then i start fucking her like the little slut she is her moaning and screaming only makes me wanna fuck her even harder and slap her ass  cheeks making it red   .\nafter she nearly cums i take her around giving her another kiss for being daddy's good girl and sit on by back and ask her to sit on it wile looking at me so i can see her beautiful boobs and red face . then hold her from her waist and help her bounce on it up and down until i can't take it anymore and i am about to cum i tell her to get on her knees and gave her a facial and tell her to show me before she swallows my cum . \nseeing her exhausted fucked and vulnerable make me wanna hold her tight tell her i love her and i will be with her forever no matter what and i will never leave her and she tells me the same."
-  }
-];
+      pinHash: '',
+    };
+    const BAKED_STORIES = [];
     /*__DATA_END__*/
 
     // =========================================================================
-    // 🎨 COVER COLOR PALETTES & MOTIFS (No need to edit below this line!)
+    // 🎨 COVER COLOR PALETTES & MOTIFS
     // =========================================================================
     const COVER_THEMES = {
-      sakura:  { gradient: 'from-pink-400 via-rose-500 to-fuchsia-600', badge: 'bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-200' },
-      ocean:   { gradient: 'from-sky-400 via-cyan-500 to-indigo-600',   badge: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200' },
-      sunset:  { gradient: 'from-amber-400 via-orange-500 to-rose-600', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200' },
-      violet:  { gradient: 'from-violet-500 via-purple-600 to-indigo-800', badge: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-200' },
-      matcha:  { gradient: 'from-emerald-400 via-teal-500 to-cyan-700', badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200' },
-      crimson: { gradient: 'from-rose-500 via-red-600 to-slate-900',    badge: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200' },
+      sakura:  { gradient: 'from-pink-400 via-rose-500 to-fuchsia-600' },
+      ocean:   { gradient: 'from-sky-400 via-cyan-500 to-indigo-600' },
+      sunset:  { gradient: 'from-amber-400 via-orange-500 to-rose-600' },
+      violet:  { gradient: 'from-violet-500 via-purple-600 to-indigo-800' },
+      matcha:  { gradient: 'from-emerald-400 via-teal-500 to-cyan-700' },
+      crimson: { gradient: 'from-rose-500 via-red-600 to-slate-900' },
     };
 
-    // Tiny decorative inline SVGs displayed on each story cover card
     const COVER_ICON_SVGS = [
       '<svg viewBox="0 0 40 40" class="w-10 h-10 opacity-90" fill="none"><path d="M20 4L24 16L36 20L24 24L20 36L16 24L4 20L16 16L20 4Z" fill="#fff5f8" fill-opacity="0.9"/></svg>',
       '<svg viewBox="0 0 40 40" class="w-10 h-10 opacity-90" fill="none"><path d="M26 8A13 13 0 1 0 32 29A10.5 10.5 0 0 1 26 8Z" fill="#fef08a"/><circle cx="30" cy="11" r="2.2" fill="#fff"/></svg>',
@@ -712,29 +766,35 @@
     ];
 
     // =========================================================================
-    // APP STATE
+    // STORAGE KEYS & APP STATE
     // =========================================================================
-    const DRAFT_STORAGE_KEY = 'kiratales_owner_drafts_v1';
+    const DRAFT_STORAGE_KEY = 'kiratales_owner_drafts_v2';
+    const PIN_STORAGE_KEY = 'kiratales_owner_pin_v2';
+    const GH_STORAGE_KEY = 'kiratales_github_config_v1';
+    const THEME_STORAGE_KEY = 'kiratales_simple_theme';
 
     const state = {
       ageConfirmed: false,
       activeTag: 'All',
       searchQuery: '',
       activeStoryIndex: -1,
-      fontScale: 100, // 85% to 140%
+      fontScale: 100,
       petalsOn: true,
       darkMode: false,
+      isLoadingStories: false,
       // Owner GUI state
-      ownerPinHash: OWNER_CONFIG.pinHash || '',
+      ownerPinHash: '',
       ownerUnlocked: false,
       ownerTab: 'write',
       editingIndex: -1,
       selectedColor: 'sakura',
       pendingDeleteIndex: -1,
-      hasLocalUnsaved: false,
+      hasPendingChanges: false,
+      isPublishing: false,
+      // Owner-only GitHub Auto-Publish connection (NEVER exported to index.html)
+      ghConfig: null, // { repo, branch, path, token }
     };
 
-    // Live stories array displayed on the site (seeded from BAKED_STORIES + owner drafts)
     let stories = [];
 
     // =========================================================================
@@ -753,14 +813,13 @@
       return COVER_THEMES[colorKey] || COVER_THEMES.sakura;
     }
 
-    function estimateReadTime(text) {
-      const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
-      const mins = Math.max(1, Math.round(words / 200));
-      return `${mins} min read`;
-    }
-
     function countWords(text) {
       return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function estimateReadTime(text) {
+      const mins = Math.max(1, Math.round(countWords(text) / 200));
+      return `${mins} min read`;
     }
 
     function getTodayFormatted() {
@@ -771,7 +830,31 @@
       }
     }
 
-    // Deterministic, synchronous pure-JS salted hash (identical on file://, http://, and https://)
+    function generateStoryId() {
+      return `st_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    // UTF-8 safe Base64 helpers (supports emojis, Japanese text, curly quotes)
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
     function hashString(input, rounds = 1) {
       const str = String(input || '');
       let h1 = 0xdeadbeef ^ str.length;
@@ -795,64 +878,7 @@
     }
 
     function hashPin(pin) {
-      return hashString(`KiraTales::v1::${String(pin || '')}`, 1000);
-    }
-
-    function cloneStories(list) {
-      return Array.isArray(list) ? list.map((s) => ({ ...s })) : [];
-    }
-
-    function getBakedFingerprint() {
-      return hashString(JSON.stringify({ pinHash: OWNER_CONFIG.pinHash || '', stories: BAKED_STORIES }));
-    }
-
-    function loadStoriesWithDrafts() {
-      const bakedFp = getBakedFingerprint();
-      stories = cloneStories(BAKED_STORIES);
-      state.ownerPinHash = OWNER_CONFIG.pinHash || '';
-      state.hasLocalUnsaved = false;
-
-      try {
-        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.baseFingerprint === bakedFp && Array.isArray(parsed.stories)) {
-          stories = cloneStories(parsed.stories);
-          if (typeof parsed.pinHash === 'string' && parsed.pinHash) {
-            state.ownerPinHash = parsed.pinHash;
-          }
-          state.hasLocalUnsaved = Boolean(
-            parsed.pinHash !== (OWNER_CONFIG.pinHash || '') ||
-            JSON.stringify(stories) !== JSON.stringify(BAKED_STORIES)
-          );
-        } else {
-          // Baked file was updated on GitHub — drop stale local drafts automatically
-          localStorage.removeItem(DRAFT_STORAGE_KEY);
-        }
-      } catch (_) {
-        // Ignore storage errors in restricted contexts
-      }
-    }
-
-    function saveLocalDrafts() {
-      state.hasLocalUnsaved = Boolean(
-        state.ownerPinHash !== (OWNER_CONFIG.pinHash || '') ||
-        JSON.stringify(stories) !== JSON.stringify(BAKED_STORIES)
-      );
-      try {
-        if (!state.hasLocalUnsaved) {
-          localStorage.removeItem(DRAFT_STORAGE_KEY);
-        } else {
-          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
-            baseFingerprint: getBakedFingerprint(),
-            pinHash: state.ownerPinHash,
-            stories,
-          }));
-        }
-      } catch (_) {
-        // Ignore storage errors
-      }
-      updateOwnerBadges();
+      return hashString(`KiraTales::v2::${String(pin || '')}`, 1000);
     }
 
     function showToast(message, isError = false) {
@@ -871,7 +897,7 @@
         el.style.opacity = '0';
         el.style.transform = 'translateY(8px)';
         setTimeout(() => el.remove(), 260);
-      }, 2800);
+      }, 3200);
     }
 
     function copyTextSafe(text) {
@@ -898,6 +924,34 @@
       document.body.style.overflow = (gateOpen || modalOpen) ? 'hidden' : '';
     }
 
+    function cloneStories(list) {
+      return Array.isArray(list) ? list.map((s) => ({ ...s })) : [];
+    }
+
+    function normalizeStoriesPayload(raw) {
+      const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.stories) ? raw.stories : null);
+      if (!list) return null;
+      return list
+        .filter((item) => item && typeof item === 'object')
+        .map((s) => ({
+          id: typeof s.id === 'string' && s.id ? s.id : generateStoryId(),
+          title: String(s.title || 'Untitled Story'),
+          tag: String(s.tag || 'Story'),
+          date: String(s.date || ''),
+          color: COVER_THEMES[s.color] ? s.color : 'sakura',
+          summary: String(s.summary || ''),
+          text: String(s.text || ''),
+        }));
+    }
+
+    function buildStoriesJsonObject() {
+      return {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        stories,
+      };
+    }
+
     function getFilteredStories() {
       const q = state.searchQuery.trim().toLowerCase();
       return stories
@@ -912,6 +966,421 @@
     }
 
     // =========================================================================
+    // LOCAL STORAGE HELPERS (OWNER ONLY)
+    // =========================================================================
+    function loadOwnerLocalState() {
+      // Load PIN hash (device-local first, baked fallback if any)
+      let savedPin = '';
+      try { savedPin = localStorage.getItem(PIN_STORAGE_KEY) || ''; } catch (_) {}
+      state.ownerPinHash = savedPin || OWNER_CONFIG.pinHash || '';
+
+      // Load GitHub connection config (strictly owner browser only)
+      try {
+        const rawGh = localStorage.getItem(GH_STORAGE_KEY);
+        if (rawGh) {
+          const parsed = JSON.parse(rawGh);
+          if (parsed && parsed.repo && parsed.token) {
+            state.ghConfig = {
+              repo: String(parsed.repo).trim(),
+              branch: String(parsed.branch || 'main').trim() || 'main',
+              path: cleanRepoPath(parsed.path || SITE_SETTINGS.storiesFile || 'stories.json'),
+              token: String(parsed.token).trim(),
+            };
+          }
+        }
+      } catch (_) {
+        state.ghConfig = null;
+      }
+
+      // Seed initial list from baked fallback + any pending offline drafts
+      stories = cloneStories(BAKED_STORIES);
+      state.hasPendingChanges = false;
+      try {
+        const rawDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (rawDraft) {
+          const parsed = JSON.parse(rawDraft);
+          if (parsed && Array.isArray(parsed.stories) && parsed.pending) {
+            stories = normalizeStoriesPayload(parsed.stories) || [];
+            state.hasPendingChanges = true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveDraftCache(isPending) {
+      state.hasPendingChanges = Boolean(isPending);
+      try {
+        if (!isPending) {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } else {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+            pending: true,
+            updatedAt: Date.now(),
+            stories,
+          }));
+        }
+      } catch (_) {}
+      updateOwnerBadges();
+    }
+
+    function saveGhConfig(cfg) {
+      state.ghConfig = cfg;
+      try {
+        if (cfg) localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
+        else localStorage.removeItem(GH_STORAGE_KEY);
+      } catch (_) {}
+      updateOwnerBadges();
+    }
+
+    // =========================================================================
+    // GITHUB LIVE AUTO-PUBLISH API HELPERS
+    // =========================================================================
+    function cleanRepoPath(input) {
+      const cleaned = String(input || 'stories.json')
+        .trim()
+        .replace(/^\/+/, '')
+        .replace(/\/+/g, '/');
+      if (!cleaned || cleaned.includes('..')) return 'stories.json';
+      return cleaned;
+    }
+
+    function encodeRepoPath(path) {
+      return cleanRepoPath(path).split('/').map(encodeURIComponent).join('/');
+    }
+
+    function isValidRepoSlug(repo) {
+      return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(String(repo || '').trim());
+    }
+
+    function autoDetectGitHubRepo() {
+      const configured = String(SITE_SETTINGS.githubRepo || '').trim();
+      if (isValidRepoSlug(configured)) return configured;
+
+      const host = String(window.location.hostname || '').toLowerCase();
+      if (!host.endsWith('.github.io')) return '';
+      const owner = host.slice(0, -'.github.io'.length);
+      if (!owner) return '';
+      const firstSeg = String(window.location.pathname || '').split('/').filter(Boolean)[0] || '';
+      // Project site: username.github.io/repo-name/...
+      if (firstSeg && !firstSeg.includes('.')) {
+        return `${owner}/${firstSeg}`;
+      }
+      // User site: username.github.io/
+      return `${owner}/${host}`;
+    }
+
+    async function fetchFromGitHubContentsApi(repo, path, branch, token = '') {
+      const encoded = encodeRepoPath(path);
+      const refParam = branch ? `?ref=${encodeURIComponent(branch)}` : '';
+      const url = `https://api.github.com/repos/${repo}/contents/${encoded}${refParam}`;
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(url, { headers, cache: 'no-store' });
+      if (res.status === 404) return { notFound: true, status: 404, sha: null, stories: [] };
+      if (!res.ok) {
+        let msg = `GitHub returned status ${res.status}.`;
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.message) msg = errJson.message;
+        } catch (_) {}
+        return { error: msg, status: res.status };
+      }
+
+      const data = await res.json();
+      let text = '';
+      if (typeof data.content === 'string' && data.content.length) {
+        text = base64ToUtf8(data.content);
+      } else if (data.download_url) {
+        const dlRes = await fetch(data.download_url, { cache: 'no-store' });
+        if (dlRes.ok) text = await dlRes.text();
+      }
+      const parsed = JSON.parse(text || '[]');
+      const normalized = normalizeStoriesPayload(parsed);
+      if (!normalized) return { error: 'Invalid stories.json format.', status: 500 };
+
+      return { notFound: false, status: 200, sha: data.sha || null, stories: normalized };
+    }
+
+    async function fetchRemoteStories(forceNotify = false) {
+      // Skip automatic local relative fetches when opened directly from disk (file://)
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const hasToken = Boolean(state.ghConfig && state.ghConfig.token && state.ghConfig.repo);
+
+      if (!isHttp && !hasToken) {
+        state.isLoadingStories = false;
+        refreshAllViewsAfterChange();
+        return false;
+      }
+
+      // If owner has unsynced edits sitting locally, don't overwrite them silently on startup
+      if (state.hasPendingChanges && !forceNotify) {
+        state.isLoadingStories = false;
+        refreshAllViewsAfterChange();
+        return false;
+      }
+
+      state.isLoadingStories = true;
+      renderStoryGrid();
+
+      let loaded = null;
+
+      // 1. Authenticated owner read (0-second cache, always freshest!)
+      if (hasToken) {
+        const res = await fetchFromGitHubContentsApi(
+          state.ghConfig.repo,
+          state.ghConfig.path,
+          state.ghConfig.branch,
+          state.ghConfig.token
+        );
+        if (!res.error) {
+          loaded = res.notFound ? [] : res.stories;
+        } else if (forceNotify) {
+          state.isLoadingStories = false;
+          refreshAllViewsAfterChange();
+          showToast(`Sync failed: ${res.error}`, true);
+          return false;
+        }
+      }
+
+      // 2. Public visitor read via GitHub Contents API (instant updates after publishing!)
+      if (loaded === null && isHttp) {
+        const publicRepo = (state.ghConfig && state.ghConfig.repo) || autoDetectGitHubRepo();
+        const publicPath = (state.ghConfig && state.ghConfig.path) || SITE_SETTINGS.storiesFile || 'stories.json';
+        const publicBranch = (state.ghConfig && state.ghConfig.branch) || '';
+
+        if (isValidRepoSlug(publicRepo)) {
+          try {
+            const res = await fetchFromGitHubContentsApi(publicRepo, publicPath, publicBranch);
+            if (!res.error) {
+              loaded = res.notFound ? [] : res.stories;
+            }
+          } catch (_) {
+            // Fall through to relative ./stories.json below
+          }
+        }
+      }
+
+      // 3. Fallback: relative ./stories.json served directly by GitHub Pages / custom domain
+      if (loaded === null && isHttp) {
+        try {
+          const relPath = (state.ghConfig && state.ghConfig.path) || SITE_SETTINGS.storiesFile || 'stories.json';
+          const res = await fetch(`./${encodeRepoPath(relPath)}?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            loaded = normalizeStoriesPayload(json) || [];
+          } else if (res.status === 404) {
+            loaded = [];
+          }
+        } catch (_) {
+          loaded = null;
+        }
+      }
+
+      state.isLoadingStories = false;
+
+      if (loaded !== null) {
+        stories = loaded;
+        if (forceNotify) saveDraftCache(false);
+        refreshAllViewsAfterChange();
+        if (forceNotify) showToast('Synced latest stories from GitHub!');
+        return true;
+      }
+
+      refreshAllViewsAfterChange();
+      if (forceNotify) showToast('Could not reach GitHub right now.', true);
+      return false;
+    }
+
+    async function pushStoriesToGitHub(commitMessage) {
+      if (!state.ghConfig || !state.ghConfig.token || !isValidRepoSlug(state.ghConfig.repo)) {
+        saveDraftCache(true);
+        return { ok: false, reason: 'not-connected' };
+      }
+
+      const { repo, branch, path, token } = state.ghConfig;
+      const encodedPath = encodeRepoPath(path);
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+      const payloadStr = JSON.stringify(buildStoriesJsonObject(), null, 2) + '\n';
+      const base64Content = utf8ToBase64(payloadStr);
+
+      const attemptPut = async () => {
+        // Grab latest file SHA right before writing to avoid conflicts
+        let currentSha = null;
+        const headRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+          },
+          cache: 'no-store',
+        });
+
+        if (headRes.ok) {
+          const headJson = await headRes.json();
+          currentSha = headJson.sha || null;
+        } else if (headRes.status === 401) {
+          throw new Error('Invalid or expired GitHub token.');
+        } else if (headRes.status === 403) {
+          throw new Error('Token lacks Contents (Read & write) access for this repo.');
+        } else if (headRes.status !== 404) {
+          throw new Error(`Could not read ${path} (HTTP ${headRes.status}).`);
+        }
+
+        const bodyObj = {
+          message: commitMessage || 'Update stories via KiraTales',
+          content: base64Content,
+          branch,
+        };
+        if (currentSha) bodyObj.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(bodyObj),
+        });
+
+        if (putRes.status === 409 || putRes.status === 422) {
+          return { conflict: true, status: putRes.status };
+        }
+        if (!putRes.ok) {
+          let errText = `HTTP ${putRes.status}`;
+          try {
+            const errData = await putRes.json();
+            if (errData && errData.message) errText = errData.message;
+          } catch (_) {}
+          if (putRes.status === 401) throw new Error('Invalid or expired GitHub token.');
+          if (putRes.status === 403) throw new Error('Token lacks Contents (Read & write) permission.');
+          if (putRes.status === 404) throw new Error('Repo or branch not found — check Settings.');
+          throw new Error(errText);
+        }
+
+        return { ok: true };
+      };
+
+      state.isPublishing = true;
+      updatePublishButtonText();
+
+      try {
+        let result = await attemptPut();
+        if (result.conflict) {
+          // One automatic retry with refreshed SHA
+          result = await attemptPut();
+        }
+        if (!result.ok) {
+          throw new Error('Repo updated elsewhere — tap Sync and try again.');
+        }
+        saveDraftCache(false);
+        return { ok: true };
+      } catch (err) {
+        saveDraftCache(true);
+        return { ok: false, error: err && err.message ? err.message : 'Publish failed.' };
+      } finally {
+        state.isPublishing = false;
+        updatePublishButtonText();
+      }
+    }
+
+    function setGhConfigMsg(text, isError = true) {
+      const msg = document.getElementById('ghConfigMsg');
+      msg.textContent = text;
+      msg.className = isError
+        ? 'text-xs font-extrabold px-3 py-2 rounded-xl text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15'
+        : 'text-xs font-extrabold px-3 py-2 rounded-xl text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15';
+      msg.classList.remove('hidden');
+    }
+
+    async function handleSaveGhConfig() {
+      const repoInput = document.getElementById('ghRepoInput').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+      let branchInput = document.getElementById('ghBranchInput').value.trim() || 'main';
+      const pathInput = cleanRepoPath(document.getElementById('ghPathInput').value || 'stories.json');
+      const tokenInput = document.getElementById('ghTokenInput').value.trim();
+
+      if (!isValidRepoSlug(repoInput)) {
+        setGhConfigMsg('Please enter your repo as username/repo-name.');
+        return;
+      }
+      if (!tokenInput) {
+        setGhConfigMsg('Please paste your Fine-Grained GitHub Token.');
+        return;
+      }
+
+      const saveBtn = document.getElementById('ghSaveConfigBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Checking...';
+      document.getElementById('ghConfigMsg').classList.add('hidden');
+
+      try {
+        // Verify repo access & auto-detect default branch if available
+        const repoRes = await fetch(`https://api.github.com/repos/${repoInput}`, {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${tokenInput}`,
+          },
+          cache: 'no-store',
+        });
+
+        if (repoRes.status === 401) {
+          setGhConfigMsg('Token was rejected by GitHub. Double-check you copied it cleanly.');
+          return;
+        }
+        if (repoRes.status === 404) {
+          setGhConfigMsg('Repo not found — check spelling and make sure the token has access to it.');
+          return;
+        }
+        if (repoRes.ok) {
+          const repoInfo = await repoRes.json();
+          if (!document.getElementById('ghBranchInput').value.trim() && repoInfo.default_branch) {
+            branchInput = repoInfo.default_branch;
+          } else if (repoInfo.default_branch && branchInput === 'main' && repoInfo.default_branch !== 'main') {
+            branchInput = repoInfo.default_branch;
+            document.getElementById('ghBranchInput').value = branchInput;
+          }
+          if (repoInfo.permissions && repoInfo.permissions.push === false) {
+            setGhConfigMsg('This token is read-only. Set Contents permission to "Read and write".');
+            return;
+          }
+        }
+
+        // Test reading stories.json (404 is totally fine — created on first publish!)
+        const fileCheck = await fetchFromGitHubContentsApi(repoInput, pathInput, branchInput, tokenInput);
+        if (fileCheck.error) {
+          setGhConfigMsg(`Connection issue: ${fileCheck.error}`);
+          return;
+        }
+
+        saveGhConfig({
+          repo: repoInput,
+          branch: branchInput,
+          path: pathInput,
+          token: tokenInput,
+        });
+
+        // If user has no local pending drafts, adopt stories already saved on GitHub!
+        if (!state.hasPendingChanges && !fileCheck.notFound) {
+          stories = fileCheck.stories;
+          refreshAllViewsAfterChange();
+        }
+
+        document.getElementById('ghConfigPanel').classList.add('hidden');
+        updateOwnerBadges();
+        showToast(
+          fileCheck.notFound
+            ? `Connected! "${pathInput}" will be created on your first post.`
+            : `Connected to ${repoInput}! Auto-publish is ON.`
+        );
+      } catch (_) {
+        setGhConfigMsg('Network error while contacting GitHub. Please try again.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save & Connect';
+      }
+    }
+
+    // =========================================================================
     // 18+ GATE LOGIC
     // =========================================================================
     function showAgeGate() {
@@ -928,35 +1397,11 @@
       document.getElementById('ageGate').classList.add('hidden');
       document.getElementById('appShell').setAttribute('aria-hidden', 'false');
       syncBodyScroll();
-    }
-
-    // =========================================================================
-    // 18+ GATE LOGIC
-    // =========================================================================
-    function showAgeGate() {
-      state.ageConfirmed = false;
-      document.getElementById('ageGatePrompt').classList.remove('hidden');
-      document.getElementById('ageGateDenied').classList.add('hidden');
-      document.getElementById('ageGate').classList.remove('hidden');
-      document.getElementById('appShell').setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function enterSite() {
-      state.ageConfirmed = true;
-      document.getElementById('ageGate').classList.add('hidden');
-      document.getElementById('appShell').setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = '';
     }
 
     function showDeniedScreen() {
       document.getElementById('ageGatePrompt').classList.add('hidden');
       document.getElementById('ageGateDenied').classList.remove('hidden');
-    }
-
-    function leaveSite() {
-      // Show friendly exit card first, then try returning to previous page if available
-      showDeniedScreen();
     }
 
     // =========================================================================
@@ -968,31 +1413,22 @@
       const icon = document.getElementById('themeIcon');
       if (icon) icon.textContent = state.darkMode ? '☀️' : '🌙';
       try {
-        localStorage.setItem('kiratales_simple_theme', state.darkMode ? 'dark' : 'light');
-      } catch (_) {
-        // Ignore storage restrictions in private mode or iframes
-      }
+        localStorage.setItem(THEME_STORAGE_KEY, state.darkMode ? 'dark' : 'light');
+      } catch (_) {}
     }
 
     function loadSavedTheme() {
       try {
-        const saved = localStorage.getItem('kiratales_simple_theme');
-        if (saved === 'dark') {
-          applyDarkMode(true);
-          return;
-        }
-        if (saved === 'light') {
-          applyDarkMode(false);
-          return;
-        }
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === 'dark') { applyDarkMode(true); return; }
+        if (saved === 'light') { applyDarkMode(false); return; }
       } catch (_) {}
-      // Default to user's system theme preference
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       applyDarkMode(prefersDark);
     }
 
     // =========================================================================
-    // RENDER SHELF VIEW (TAGS + STORY CARDS)
+    // RENDER SHELF VIEW
     // =========================================================================
     function applySiteSettings() {
       document.title = `${SITE_SETTINGS.siteTitle} — Simple Anime Stories (18+)`;
@@ -1042,10 +1478,22 @@
       const grid = document.getElementById('storyGrid');
       const empty = document.getElementById('emptyState');
       const noStories = document.getElementById('noStoriesYet');
+      const loading = document.getElementById('loadingStories');
       const filterWrap = document.getElementById('filterBarWrap');
       const writeEmptyBtn = document.getElementById('ownerWriteEmptyBtn');
 
       updateStoryCountBadges();
+
+      if (state.isLoadingStories && !stories.length) {
+        grid.innerHTML = '';
+        empty.classList.add('hidden');
+        noStories.classList.add('hidden');
+        filterWrap.classList.add('hidden');
+        loading.classList.remove('hidden');
+        return;
+      }
+
+      loading.classList.add('hidden');
 
       if (!stories.length) {
         grid.innerHTML = '';
@@ -1083,7 +1531,6 @@
             data-story-index="${idx}"
             class="story-card manga-card manga-card-hover rounded-3xl overflow-hidden bg-white dark:bg-ink-card text-left flex flex-col cursor-pointer group"
           >
-            <!-- Anime Gradient Cover -->
             <div class="relative h-32 w-full bg-gradient-to-br ${theme.gradient} p-4 flex flex-col justify-between overflow-hidden">
               <div class="cover-dots absolute inset-0 opacity-60"></div>
               <div class="relative flex items-start justify-between gap-2">
@@ -1098,7 +1545,6 @@
               </div>
             </div>
 
-            <!-- Card Body -->
             <div class="p-5 flex-1 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
                 <h3 class="font-display font-bold text-lg leading-snug group-hover:text-sakura-500 transition">
@@ -1127,14 +1573,12 @@
     // RENDER READER VIEW
     // =========================================================================
     function formatStoryBody(rawText) {
-      // Split text on blank lines into crisp paragraphs
       const blocks = String(rawText || '')
         .split(/\r?\n\s*\r?\n/)
         .map((b) => b.trim())
         .filter(Boolean);
 
       return blocks.map((block) => {
-        // Optional anime speech-bubble styling for lines like: Ren: "Hello!"
         const dialogueMatch = block.match(/^([A-Za-z0-9 _'’-]{1,24}):\s*[“"]([\s\S]+)[”"]$/);
         if (dialogueMatch) {
           const speaker = escapeHtml(dialogueMatch[1].trim());
@@ -1148,7 +1592,6 @@
             </div>
           `;
         }
-
         const safeParagraph = escapeHtml(block).replace(/\r?\n/g, '<br />');
         return `<p class="font-semibold">${safeParagraph}</p>`;
       }).join('');
@@ -1195,11 +1638,9 @@
       document.getElementById('readerBody').innerHTML = formatStoryBody(story.text);
       applyReaderFontSize();
 
-      // Update Prev / Next buttons
       document.getElementById('prevStoryBtn').disabled = index <= 0;
       document.getElementById('nextStoryBtn').disabled = index >= stories.length - 1;
 
-      // Swap visible view cleanly
       document.getElementById('shelfView').classList.add('hidden');
       document.getElementById('readerView').classList.remove('hidden');
       document.getElementById('progressBarWrap').classList.remove('hidden');
@@ -1218,12 +1659,75 @@
     // =========================================================================
     // OWNER WRITING GUI LOGIC
     // =========================================================================
+    function updatePublishButtonText() {
+      const btn = document.getElementById('storySubmitBtn');
+      if (!btn) return;
+      btn.disabled = state.isPublishing;
+      if (state.isPublishing) {
+        btn.textContent = '⏳ Publishing...';
+        return;
+      }
+      const connected = Boolean(state.ghConfig && state.ghConfig.token);
+      if (state.editingIndex >= 0) {
+        btn.textContent = connected ? '💾 Save & Publish Live' : '💾 Save Changes Locally';
+      } else {
+        btn.textContent = connected ? '🚀 Publish Live' : '✨ Save Story Locally';
+      }
+    }
+
     function updateOwnerBadges() {
       document.getElementById('ownerActivePill').classList.toggle('hidden', !state.ownerUnlocked);
       document.getElementById('ownerLockBtn').classList.toggle('hidden', !state.ownerUnlocked);
-      document.getElementById('ownerUnsavedBanner').classList.toggle('hidden', !state.hasLocalUnsaved);
       document.getElementById('ownerWriteEmptyBtn').classList.toggle('hidden', !state.ownerUnlocked);
+
+      const connected = Boolean(state.ghConfig && state.ghConfig.token);
+      const card = document.getElementById('ghStatusCard');
+      const dot = document.getElementById('ghStatusDot');
+      const title = document.getElementById('ghStatusTitle');
+      const sub = document.getElementById('ghStatusSub');
+      const setupBtn = document.getElementById('ghSetupToggleBtn');
+      const syncBtn = document.getElementById('ghSyncBtn');
+      const retryBtn = document.getElementById('ghRetryPushBtn');
+      const pendingBadge = document.getElementById('ownerPendingBadge');
+      const disconnectBtn = document.getElementById('ghDisconnectBtn');
+
+      pendingBadge.classList.toggle('hidden', !state.hasPendingChanges);
+      retryBtn.classList.toggle('hidden', !(connected && state.hasPendingChanges));
+      syncBtn.classList.toggle('hidden', !connected);
+      disconnectBtn.classList.toggle('hidden', !connected);
+
+      if (connected) {
+        card.className = 'rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-400/60 dark:border-emerald-400/35 p-4 space-y-3';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        title.textContent = 'Live Auto-Publish ON';
+        sub.textContent = `${state.ghConfig.repo} • ${state.ghConfig.path} (${state.ghConfig.branch})`;
+        setupBtn.textContent = 'Settings';
+        setupBtn.className = 'px-3 py-2 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-display font-bold text-xs hover:border-sakura-400 cursor-pointer whitespace-nowrap';
+      } else {
+        card.className = 'rounded-2xl bg-sakura-50 dark:bg-ink-night border-2 border-sakura-300/70 dark:border-sakura-400/30 p-4 space-y-3';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        title.textContent = 'Auto-Publish Not Connected';
+        sub.textContent = 'Connect GitHub once — then every story you post goes live automatically!';
+        setupBtn.textContent = '⚡ Connect GitHub';
+        setupBtn.className = 'manga-btn rounded-xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-xs px-3.5 py-2 cursor-pointer whitespace-nowrap';
+      }
+
+      updatePublishButtonText();
       updateStoryCountBadges();
+    }
+
+    function openGhConfigPanel() {
+      const panel = document.getElementById('ghConfigPanel');
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      document.getElementById('ghConfigMsg').classList.add('hidden');
+      if (willOpen) {
+        const autoRepo = autoDetectGitHubRepo();
+        document.getElementById('ghRepoInput').value = (state.ghConfig && state.ghConfig.repo) || autoRepo || '';
+        document.getElementById('ghBranchInput').value = (state.ghConfig && state.ghConfig.branch) || 'main';
+        document.getElementById('ghPathInput').value = (state.ghConfig && state.ghConfig.path) || SITE_SETTINGS.storiesFile || 'stories.json';
+        document.getElementById('ghTokenInput').value = (state.ghConfig && state.ghConfig.token) || '';
+      }
     }
 
     function openOwnerModal() {
@@ -1232,13 +1736,9 @@
       document.getElementById('ownerLoginError').classList.add('hidden');
       syncBodyScroll();
 
-      if (state.ownerUnlocked) {
-        showOwnerView('studio');
-      } else if (!state.ownerPinHash) {
-        showOwnerView('setup');
-      } else {
-        showOwnerView('login');
-      }
+      if (state.ownerUnlocked) showOwnerView('studio');
+      else if (!state.ownerPinHash) showOwnerView('setup');
+      else showOwnerView('login');
     }
 
     function closeOwnerModal() {
@@ -1295,10 +1795,15 @@
 
       err.classList.add('hidden');
       state.ownerPinHash = hashPin(pin);
+      try { localStorage.setItem(PIN_STORAGE_KEY, state.ownerPinHash); } catch (_) {}
       state.ownerUnlocked = true;
-      saveLocalDrafts();
       showOwnerView('studio');
-      showToast('Owner PIN saved! Remember to download index.html.');
+      if (!state.ghConfig) {
+        document.getElementById('ghConfigPanel').classList.remove('hidden');
+        const autoRepo = autoDetectGitHubRepo();
+        if (autoRepo) document.getElementById('ghRepoInput').value = autoRepo;
+      }
+      showToast('Writer unlocked! Connect GitHub once to auto-publish.');
     }
 
     function handleLoginPin() {
@@ -1391,9 +1896,9 @@
       document.getElementById('storyBodyInput').value = '';
       document.getElementById('storyFormError').classList.add('hidden');
       document.getElementById('ownerEditNotice').classList.add('hidden');
-      document.getElementById('storySubmitBtn').textContent = '✨ Post Story';
       renderColorSwatches();
       updateWordCount();
+      updatePublishButtonText();
     }
 
     function loadStoryIntoForm(index) {
@@ -1409,9 +1914,9 @@
       document.getElementById('storyFormError').classList.add('hidden');
       document.getElementById('ownerEditTitle').textContent = s.title || 'Untitled Story';
       document.getElementById('ownerEditNotice').classList.remove('hidden');
-      document.getElementById('storySubmitBtn').textContent = '💾 Save Changes';
       renderColorSwatches();
       updateWordCount();
+      updatePublishButtonText();
       switchOwnerTab('write');
     }
 
@@ -1445,8 +1950,10 @@
       }
     }
 
-    function handleStoryFormSubmit(e) {
+    async function handleStoryFormSubmit(e) {
       e.preventDefault();
+      if (state.isPublishing) return;
+
       const title = document.getElementById('storyTitleInput').value.trim();
       const tag = document.getElementById('storyTagInput').value.trim() || 'Story';
       const date = document.getElementById('storyDateInput').value.trim() || getTodayFormatted();
@@ -1466,7 +1973,9 @@
       }
 
       err.classList.add('hidden');
+      const isEdit = state.editingIndex >= 0 && Boolean(stories[state.editingIndex]);
       const entry = {
+        id: isEdit && stories[state.editingIndex].id ? stories[state.editingIndex].id : generateStoryId(),
         title,
         tag,
         date,
@@ -1475,20 +1984,40 @@
         text,
       };
 
-      if (state.editingIndex >= 0 && stories[state.editingIndex]) {
+      if (isEdit) {
         stories[state.editingIndex] = entry;
-        saveLocalDrafts();
-        refreshAllViewsAfterChange();
-        resetStoryForm();
-        showToast('Story updated! Download index.html to publish live.');
       } else {
-        // Put newest story at the top of the shelf
         stories.unshift(entry);
         if (state.activeStoryIndex >= 0) state.activeStoryIndex += 1;
-        saveLocalDrafts();
-        refreshAllViewsAfterChange();
+      }
+
+      refreshAllViewsAfterChange();
+
+      // If connected to GitHub, publish live immediately!
+      if (state.ghConfig && state.ghConfig.token) {
+        const res = await pushStoriesToGitHub(`${isEdit ? 'Edit' : 'Publish'}: ${title}`);
+        if (res.ok) {
+          resetStoryForm();
+          showToast(isEdit ? 'Updated & live for everyone! 🎉' : 'Published live to your site! 🎉');
+        } else {
+          showToast(`Saved locally, push failed: ${res.error}`, true);
+        }
+      } else {
+        saveDraftCache(true);
         resetStoryForm();
-        showToast('Story posted! Download index.html to publish live.');
+        showToast('Saved locally! Connect GitHub above to publish live.');
+      }
+    }
+
+    async function commitManageChange(actionMessage, successToast) {
+      refreshAllViewsAfterChange();
+      if (state.ghConfig && state.ghConfig.token) {
+        const res = await pushStoriesToGitHub(actionMessage);
+        if (res.ok) showToast(successToast);
+        else showToast(`Saved locally, push failed: ${res.error}`, true);
+      } else {
+        saveDraftCache(true);
+        showToast('Saved locally — connect GitHub to publish live.');
       }
     }
 
@@ -1539,7 +2068,7 @@
       }).join('');
 
       list.querySelectorAll('button[data-action]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const action = btn.getAttribute('data-action');
           const idx = Number(btn.getAttribute('data-idx'));
           if (Number.isNaN(idx)) return;
@@ -1554,33 +2083,44 @@
             state.pendingDeleteIndex = -1;
             renderOwnerStoryList();
           } else if (action === 'confirm-delete') {
+            const deletedTitle = stories[idx] ? stories[idx].title : 'story';
             state.pendingDeleteIndex = -1;
             stories.splice(idx, 1);
             if (state.editingIndex === idx) resetStoryForm();
             else if (state.editingIndex > idx) state.editingIndex -= 1;
             if (state.activeStoryIndex === idx) state.activeStoryIndex = -1;
             else if (state.activeStoryIndex > idx) state.activeStoryIndex -= 1;
-            saveLocalDrafts();
-            refreshAllViewsAfterChange();
-            showToast('Story deleted.');
+            await commitManageChange(`Delete: ${deletedTitle}`, 'Deleted live from GitHub!');
           } else if (action === 'up' && idx > 0) {
             const temp = stories[idx - 1];
             stories[idx - 1] = stories[idx];
             stories[idx] = temp;
-            saveLocalDrafts();
-            refreshAllViewsAfterChange();
+            await commitManageChange('Reorder stories', 'Order updated live!');
           } else if (action === 'down' && idx < stories.length - 1) {
             const temp = stories[idx + 1];
             stories[idx + 1] = stories[idx];
             stories[idx] = temp;
-            saveLocalDrafts();
-            refreshAllViewsAfterChange();
+            await commitManageChange('Reorder stories', 'Order updated live!');
           }
         });
       });
     }
 
-    // Build the exact serialized data block (split marker strings avoid self-matching)
+    // =========================================================================
+    // MANUAL BACKUP / EXPORT HELPERS (Never includes GitHub token!)
+    // =========================================================================
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+    }
+
     function buildDataMarkers() {
       return {
         start: '/*__' + 'DATA_START__*/',
@@ -1596,7 +2136,7 @@
         .replace(/\u2029/g, '\\u2029');
       return [
         start,
-        `    const OWNER_CONFIG = ${safeJson({ pinHash: state.ownerPinHash })};`,
+        `    const OWNER_CONFIG = ${safeJson({ pinHash: '' })};`,
         `    const BAKED_STORIES = ${safeJson(stories)};`,
         `    ${end}`,
       ].join('\n');
@@ -1614,16 +2154,11 @@
     function buildFallbackCleanHtml() {
       const clone = document.documentElement.cloneNode(true);
       clone.classList.remove('dark');
-
-      // Remove runtime-injected Tailwind style tags while preserving our custom CSS
       clone.querySelectorAll('head style').forEach((styleEl) => {
         if (styleEl.id !== 'custom-styles') styleEl.remove();
       });
-
       const bodyClone = clone.querySelector('body');
       if (bodyClone) bodyClone.removeAttribute('style');
-
-      // Reset transient UI state back to fresh initial load view
       const ageGate = clone.querySelector('#ageGate');
       if (ageGate) ageGate.classList.remove('hidden');
       const agePrompt = clone.querySelector('#ageGatePrompt');
@@ -1642,6 +2177,12 @@
       if (ownerModal) ownerModal.classList.add('hidden');
       const ownerPill = clone.querySelector('#ownerActivePill');
       if (ownerPill) ownerPill.classList.add('hidden');
+      const ghPanel = clone.querySelector('#ghConfigPanel');
+      if (ghPanel) ghPanel.classList.add('hidden');
+      ['ghTokenInput', 'ghRepoInput'].forEach((id) => {
+        const el = clone.querySelector(`#${id}`);
+        if (el) el.setAttribute('value', '');
+      });
       const grid = clone.querySelector('#storyGrid');
       if (grid) grid.innerHTML = '';
       const tagBar = clone.querySelector('#tagFilterBar');
@@ -1650,6 +2191,8 @@
       if (empty) empty.classList.add('hidden');
       const noStories = clone.querySelector('#noStoriesYet');
       if (noStories) noStories.classList.add('hidden');
+      const loading = clone.querySelector('#loadingStories');
+      if (loading) loading.classList.add('hidden');
       const toasts = clone.querySelector('#toastContainer');
       if (toasts) toasts.innerHTML = '';
       const canvas = clone.querySelector('#petalCanvas');
@@ -1657,47 +2200,27 @@
         canvas.removeAttribute('width');
         canvas.removeAttribute('height');
       }
-
       return '<!DOCTYPE html>\n' + clone.outerHTML;
     }
 
     async function exportUpdatedHtml() {
       let updatedHtml = null;
-
-      // Best path on GitHub Pages / http(s): fetch raw original index.html text
       if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         try {
           const url = window.location.href.split('#')[0].split('?')[0];
           const res = await fetch(url, { cache: 'no-store' });
-          if (res.ok) {
-            const rawText = await res.text();
-            updatedHtml = injectDataBlock(rawText);
-          }
+          if (res.ok) updatedHtml = injectDataBlock(await res.text());
         } catch (_) {
           updatedHtml = null;
         }
       }
-
-      // Safe fallback for local file:// or preview iframes
+      if (!updatedHtml) updatedHtml = injectDataBlock(buildFallbackCleanHtml());
       if (!updatedHtml) {
-        updatedHtml = injectDataBlock(buildFallbackCleanHtml());
-      }
-
-      if (!updatedHtml) {
-        showToast('Export failed — use "Copy Story Data" in More options.', true);
+        showToast('Export failed — use Download stories.json instead.', true);
         return;
       }
-
-      const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
-      const dlUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = dlUrl;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
-      showToast('Downloaded index.html! Upload it to GitHub to go live.');
+      downloadTextFile('index.html', updatedHtml, 'text/html;charset=utf-8');
+      showToast('Exported clean index.html (without your token).');
     }
 
     function handleChangePin() {
@@ -1715,12 +2238,12 @@
         return;
       }
       state.ownerPinHash = hashPin(pin);
-      saveLocalDrafts();
+      try { localStorage.setItem(PIN_STORAGE_KEY, state.ownerPinHash); } catch (_) {}
       document.getElementById('newPinInput').value = '';
       document.getElementById('confirmNewPinInput').value = '';
       msg.className = 'text-[11px] font-bold text-emerald-600 dark:text-emerald-400';
-      msg.textContent = 'PIN updated! Download index.html to save.';
-      showToast('Owner PIN updated!');
+      msg.textContent = 'Device PIN updated!';
+      showToast('Owner PIN updated on this device.');
     }
 
     // =========================================================================
@@ -1732,11 +2255,8 @@
       const ctx = canvas.getContext('2d');
       let petals = [];
 
-      // Respect user reduced-motion setting automatically
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduceMotion) {
-        state.petalsOn = false;
-      }
+      if (reduceMotion) state.petalsOn = false;
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
@@ -1763,19 +2283,16 @@
 
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
         if (state.petalsOn) {
           for (let i = 0; i < petals.length; i++) {
             const p = petals[i];
             p.y += p.speedY;
             p.x += p.speedX + Math.sin(p.angle) * 0.35;
             p.angle += p.spin;
-
             if (p.y > canvas.height + 20 || p.x < -30 || p.x > canvas.width + 30) {
               petals[i] = makePetal();
               petals[i].y = -15;
             }
-
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.angle);
@@ -1787,26 +2304,22 @@
             ctx.restore();
           }
         }
-
         window.requestAnimationFrame(animate);
       }
 
       resizeCanvas();
       resetPetals();
-      window.addEventListener('resize', () => {
-        resizeCanvas();
-        resetPetals();
-      });
+      window.addEventListener('resize', () => { resizeCanvas(); resetPetals(); });
       animate();
     }
 
     // =========================================================================
-    // WIRE UP BUTTONS & BOOT APP
+    // WIRE UP EVENTS & BOOT APP
     // =========================================================================
     function wireEvents() {
       // 18+ Warning Gate controls
       document.getElementById('enterSiteBtn').addEventListener('click', enterSite);
-      document.getElementById('leaveSiteBtn').addEventListener('click', leaveSite);
+      document.getElementById('leaveSiteBtn').addEventListener('click', showDeniedScreen);
       document.getElementById('recheckAgeBtn').addEventListener('click', showAgeGate);
       document.getElementById('goBackBtn').addEventListener('click', () => {
         if (window.history.length > 1) window.history.back();
@@ -1853,7 +2366,7 @@
       });
       window.addEventListener('scroll', updateProgressBar, { passive: true });
 
-      // Owner Access & Writing GUI Controls
+      // Owner Access & Modal Controls
       document.getElementById('openOwnerBtn').addEventListener('click', openOwnerModal);
       document.getElementById('ownerActivePill').addEventListener('click', openOwnerModal);
       document.getElementById('ownerWriteEmptyBtn').addEventListener('click', () => {
@@ -1886,7 +2399,32 @@
         if (e.key === 'Enter') handleLoginPin();
       });
 
-      // Studio Tabs & Actions
+      // GitHub Auto-Publish Setup & Sync Controls
+      document.getElementById('ghSetupToggleBtn').addEventListener('click', openGhConfigPanel);
+      document.getElementById('ghCancelConfigBtn').addEventListener('click', () => {
+        document.getElementById('ghConfigPanel').classList.add('hidden');
+      });
+      document.getElementById('ghTokenShowBtn').addEventListener('click', (e) => {
+        const input = document.getElementById('ghTokenInput');
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        e.currentTarget.textContent = showing ? 'Show' : 'Hide';
+      });
+      document.getElementById('ghSaveConfigBtn').addEventListener('click', handleSaveGhConfig);
+      document.getElementById('ghDisconnectBtn').addEventListener('click', () => {
+        saveGhConfig(null);
+        document.getElementById('ghTokenInput').value = '';
+        document.getElementById('ghConfigPanel').classList.add('hidden');
+        showToast('GitHub disconnected from this device.');
+      });
+      document.getElementById('ghSyncBtn').addEventListener('click', () => fetchRemoteStories(true));
+      document.getElementById('ghRetryPushBtn').addEventListener('click', async () => {
+        const res = await pushStoriesToGitHub('Sync pending stories');
+        if (res.ok) showToast('Pending changes pushed live! 🎉');
+        else showToast(`Push failed: ${res.error}`, true);
+      });
+
+      // Studio Tabs & Writing Actions
       document.getElementById('ownerTabWriteBtn').addEventListener('click', () => switchOwnerTab('write'));
       document.getElementById('ownerTabManageBtn').addEventListener('click', () => switchOwnerTab('manage'));
       document.getElementById('ownerNewFromManageBtn').addEventListener('click', () => {
@@ -1898,26 +2436,23 @@
       document.getElementById('cancelEditBtn').addEventListener('click', resetStoryForm);
       document.getElementById('storyBodyInput').addEventListener('input', updateWordCount);
       document.getElementById('insertDialogueBtn').addEventListener('click', insertDialogueSnippet);
+
+      // Manual Backup / PIN Options
+      document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+        downloadTextFile('stories.json', JSON.stringify(buildStoriesJsonObject(), null, 2) + '\n', 'application/json;charset=utf-8');
+        showToast('Downloaded stories.json!');
+      });
       document.getElementById('exportHtmlBtn').addEventListener('click', exportUpdatedHtml);
       document.getElementById('copyDataBtn').addEventListener('click', () => {
-        const ok = copyTextSafe(buildDataBlock());
-        showToast(ok ? 'Story data copied to clipboard!' : 'Could not copy automatically.', !ok);
+        const ok = copyTextSafe(JSON.stringify(buildStoriesJsonObject(), null, 2));
+        showToast(ok ? 'Copied stories JSON!' : 'Could not copy automatically.', !ok);
       });
       document.getElementById('changePinToggleBtn').addEventListener('click', () => {
         document.getElementById('changePinPanel').classList.toggle('hidden');
         document.getElementById('changePinMsg').textContent = '';
       });
       document.getElementById('saveNewPinBtn').addEventListener('click', handleChangePin);
-      document.getElementById('discardDraftsBtn').addEventListener('click', () => {
-        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (_) {}
-        loadStoriesWithDrafts();
-        resetStoryForm();
-        refreshAllViewsAfterChange();
-        updateOwnerBadges();
-        showToast('Reset to the stories saved inside index.html.');
-      });
 
-      // Close Owner modal cleanly on Escape
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !document.getElementById('ownerModal').classList.contains('hidden')) {
           closeOwnerModal();
@@ -1929,13 +2464,15 @@
     window.addEventListener('load', () => {
       try {
         loadSavedTheme();
-        loadStoriesWithDrafts();
+        loadOwnerLocalState();
         applySiteSettings();
         renderTags();
         renderStoryGrid();
         wireEvents();
         showAgeGate();
         initPetals();
+        // Pull latest published stories from GitHub automatically
+        fetchRemoteStories(false);
       } catch (err) {
         console.error('Startup error:', err);
       }
