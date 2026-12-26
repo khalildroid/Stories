@@ -127,6 +127,16 @@
       pointer-events: none;
       z-index: 0;
     }
+
+    @keyframes voteBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.16) rotate(-4deg); }
+      70% { transform: scale(0.95) rotate(2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .animate-vote {
+      animation: voteBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 
@@ -397,6 +407,121 @@
           </div>
         </div>
       </article>
+
+      <!-- ==================== REACTIONS & COMMENTS (NO LOGIN) ==================== -->
+      <section id="feedbackSection" class="manga-card rounded-3xl overflow-hidden bg-white dark:bg-ink-card">
+        <div class="h-1.5 w-full bg-gradient-to-r from-sakura-400 via-rose-500 to-purple-500"></div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Header & Sync Badge -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+              <span>Reactions &amp; Comments</span>
+            </h2>
+            <span id="feedbackSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>Preview (this visit)</span>
+            </span>
+          </div>
+
+          <!-- Like / Dislike Bar -->
+          <div class="rounded-2xl bg-sakura-50/70 dark:bg-ink-night border-2 border-ink/15 dark:border-white/15 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="font-display font-bold text-sm sm:text-base">
+                What did you think of this story?
+              </p>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button
+                  id="likeBtn"
+                  type="button"
+                  aria-pressed="false"
+                  class="manga-btn rounded-2xl bg-white dark:bg-ink-card text-ink dark:text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer"
+                >
+                  <span aria-hidden="true">👍</span>
+                  <span>Like</span>
+                  <span id="likeCount" class="px-2 py-0.5 rounded-full bg-sakura-100 dark:bg-white/10 text-sakura-600 dark:text-pink-200 text-xs font-extrabold">0</span>
+                </button>
+                <button
+                  id="dislikeBtn"
+                  type="button"
+                  aria-pressed="false"
+                  class="manga-btn rounded-2xl bg-white dark:bg-ink-card text-ink dark:text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer"
+                >
+                  <span aria-hidden="true">👎</span>
+                  <span>Dislike</span>
+                  <span id="dislikeCount" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-200 text-xs font-extrabold">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Subtle Likes vs Dislikes Ratio Bar -->
+            <div id="voteRatioWrap" class="hidden space-y-1">
+              <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden border border-ink/15 dark:border-white/15">
+                <div id="voteRatioLike" class="h-full bg-gradient-to-r from-sakura-400 to-rose-500 transition-all duration-300" style="width: 50%"></div>
+              </div>
+              <p id="voteSummaryText" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 text-right"></p>
+            </div>
+          </div>
+
+          <!-- Comment Form (Optional Name, No Login) -->
+          <form id="commentForm" class="space-y-3" novalidate>
+            <div class="space-y-0.5">
+              <h3 class="font-display font-bold text-base sm:text-lg">Leave a Comment</h3>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                No login needed — leave your name blank to post as <span class="font-extrabold text-sakura-500 dark:text-pink-300">Anonymous</span>.
+              </p>
+            </div>
+
+            <div>
+              <label for="commentNameInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">
+                Your Name (optional)
+              </label>
+              <input
+                id="commentNameInput"
+                type="text"
+                maxlength="32"
+                placeholder="Type a name, or leave blank for Anonymous..."
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-ink/20 dark:border-white/20 bg-sakura-50/40 dark:bg-ink-night font-bold text-sm focus:outline-none focus:border-sakura-500 transition"
+              />
+            </div>
+
+            <div>
+              <label for="commentTextInput" class="block text-[11px] font-extrabold uppercase tracking-wide mb-1 opacity-75">
+                Comment *
+              </label>
+              <textarea
+                id="commentTextInput"
+                rows="3"
+                maxlength="600"
+                placeholder="Share what you thought about this story..."
+                class="w-full px-4 py-3 rounded-2xl border-2 border-ink/20 dark:border-white/20 bg-sakura-50/40 dark:bg-ink-night font-semibold text-sm leading-relaxed focus:outline-none focus:border-sakura-500 transition resize-y"
+              ></textarea>
+            </div>
+
+            <p id="commentError" class="hidden text-xs font-extrabold text-rose-500 bg-rose-50 dark:bg-rose-500/15 px-3 py-2 rounded-xl"></p>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="commentCharCount" class="text-[11px] font-bold text-slate-400">0 / 600</span>
+              <button
+                id="commentSubmitBtn"
+                type="submit"
+                class="manga-btn rounded-2xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-sm px-6 py-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+              >
+                💬 Post Comment
+              </button>
+            </div>
+          </form>
+
+          <!-- Posted Comments List -->
+          <div class="border-t-2 border-dashed border-ink/15 dark:border-white/15 pt-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-base sm:text-lg">Comments</h3>
+              <span id="commentCountBadge" class="px-2.5 py-0.5 rounded-full bg-sakura-100 dark:bg-white/10 text-sakura-600 dark:text-pink-200 text-xs font-extrabold">0</span>
+            </div>
+            <div id="commentsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
 
       <nav class="flex flex-wrap items-center justify-between gap-3">
         <button id="prevStoryBtn" type="button" class="manga-btn rounded-xl bg-white dark:bg-ink-card font-display font-bold text-sm px-4 py-2.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
@@ -735,10 +860,10 @@
       // Example: 'yourname/your-repo-name'
       githubRepo: '',
       storiesFile: 'stories.json',
+      // Optional: paste your public cloud app config here to sync likes, dislikes & comments live across all visitors on GitHub Pages
+      cloudConfig: null,
     };
-
-    // =========================================================================
-    // 📚 2. OPTIONAL FALLBACK DATA (Stories now live in stories.json on GitHub!)
+    window.KIRA_CLOUD_CONFIG = SITE_SETTINGS.cloudConfig || null;
     // =========================================================================
     /*__DATA_START__*/
     const OWNER_CONFIG = {
@@ -793,6 +918,16 @@
       isPublishing: false,
       // Owner-only GitHub Auto-Publish connection (NEVER exported to index.html)
       ghConfig: null, // { repo, branch, path, token }
+      // Reader reactions & comments state (no login required)
+      currentUid: `guest_${Math.random().toString(36).slice(2, 10)}`,
+      cloudReady: false,
+      cloudBackend: null,
+      storyVotes: [],    // [{ id, storyId, uid, vote: 'like' | 'dislike', updatedAt }]
+      storyComments: [], // [{ id, storyId, author, text, createdAt, authorUid }]
+      pendingDeleteCommentId: '',
+      isVoting: false,
+      isPostingComment: false,
+      lastCommentName: '',
     };
 
     let stories = [];
@@ -1524,7 +1659,7 @@
         const title = escapeHtml(story.title || 'Untitled Story');
         const summary = escapeHtml(story.summary || '');
         const readTime = estimateReadTime(story.text);
-
+        const stats = getStoryFeedbackCounts(getStoryKey(story, idx));
         return `
           <button
             type="button"
@@ -1552,9 +1687,16 @@
                 </h3>
                 ${summary ? `<p class="text-sm font-semibold text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">${summary}</p>` : ''}
               </div>
-              <div class="pt-1 text-xs font-display font-bold text-sakura-500 dark:text-pink-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Read Story</span>
-                <span>→</span>
+              <div class="pt-1 flex items-center justify-between gap-2 text-xs font-display font-bold">
+                <span class="text-sakura-500 dark:text-pink-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span>Read Story</span>
+                  <span>→</span>
+                </span>
+                <span class="flex items-center gap-2 text-[11px] font-extrabold text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
+                  <span>👍 ${stats.likes}</span>
+                  <span>👎 ${stats.dislikes}</span>
+                  <span>💬 ${stats.comments}</span>
+                </span>
               </div>
             </div>
           </button>
@@ -1638,6 +1780,15 @@
       document.getElementById('readerBody').innerHTML = formatStoryBody(story.text);
       applyReaderFontSize();
 
+      state.pendingDeleteCommentId = '';
+      const commentErr = document.getElementById('commentError');
+      if (commentErr) commentErr.classList.add('hidden');
+      const nameInput = document.getElementById('commentNameInput');
+      if (nameInput && !nameInput.value && state.lastCommentName) {
+        nameInput.value = state.lastCommentName;
+      }
+      renderStoryFeedback();
+
       document.getElementById('prevStoryBtn').disabled = index <= 0;
       document.getElementById('nextStoryBtn').disabled = index >= stories.length - 1;
 
@@ -1655,6 +1806,351 @@
       document.getElementById('shelfView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // =========================================================================
+    // READER REACTIONS (LIKE / DISLIKE) & ANONYMOUS COMMENTS
+    // =========================================================================
+    const AVATAR_GRADIENTS = [
+      'from-pink-400 to-rose-500',
+      'from-sky-400 to-indigo-500',
+      'from-amber-400 to-orange-500',
+      'from-violet-400 to-purple-600',
+      'from-emerald-400 to-teal-500',
+    ];
+
+    function getStoryKey(story, idx) {
+      return story && story.id ? String(story.id) : `story_${idx}`;
+    }
+
+    function getActiveStoryKey() {
+      if (state.activeStoryIndex < 0 || !stories[state.activeStoryIndex]) return '';
+      return getStoryKey(stories[state.activeStoryIndex], state.activeStoryIndex);
+    }
+
+    function getStoryFeedbackCounts(storyKey) {
+      let likes = 0;
+      let dislikes = 0;
+      let myVote = null;
+      for (const v of state.storyVotes) {
+        if (v.storyId !== storyKey) continue;
+        if (v.vote === 'like') likes += 1;
+        else if (v.vote === 'dislike') dislikes += 1;
+        if (v.uid === state.currentUid) myVote = v.vote;
+      }
+      const comments = state.storyComments.filter((c) => c.storyId === storyKey).length;
+      return { likes, dislikes, comments, myVote };
+    }
+
+    function formatCommentTime(ts) {
+      const time = Number(ts) || 0;
+      if (!time) return 'Just now';
+      const diffSec = Math.floor((Date.now() - time) / 1000);
+      if (diffSec < 60) return 'Just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      try {
+        return new Date(time).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function getCommentAvatar(name) {
+      const trimmed = String(name || '').trim();
+      const isAnon = !trimmed || trimmed.toLowerCase() === 'anonymous';
+      if (isAnon) {
+        return { isAnon: true, label: '🌸', gradient: 'from-sakura-200 to-pink-300' };
+      }
+      let hash = 0;
+      for (let i = 0; i < trimmed.length; i++) {
+        hash = ((hash << 5) - hash) + trimmed.charCodeAt(i);
+        hash |= 0;
+      }
+      const gradient = AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
+      return { isAnon: false, label: trimmed.charAt(0).toUpperCase(), gradient };
+    }
+
+    function renderFeedbackStatusBadge() {
+      const badge = document.getElementById('feedbackSyncBadge');
+      if (!badge) return;
+      if (state.cloudReady) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Live for everyone</span>';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Preview (this visit)</span>';
+      }
+    }
+
+    function triggerVoteBounce(btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.remove('animate-vote');
+      void btn.offsetWidth;
+      btn.classList.add('animate-vote');
+    }
+
+    // Updates reaction counters & comment list without touching typed inputs
+    function renderStoryFeedback() {
+      renderFeedbackStatusBadge();
+      const storyKey = getActiveStoryKey();
+      if (!storyKey) return;
+
+      const { likes, dislikes, myVote } = getStoryFeedbackCounts(storyKey);
+      const totalVotes = likes + dislikes;
+
+      // Update Like button state
+      const likeBtn = document.getElementById('likeBtn');
+      const likeCountEl = document.getElementById('likeCount');
+      likeCountEl.textContent = String(likes);
+      likeBtn.setAttribute('aria-pressed', myVote === 'like' ? 'true' : 'false');
+      if (myVote === 'like') {
+        likeBtn.className = 'manga-btn rounded-2xl bg-gradient-to-r from-sakura-400 to-rose-500 text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer';
+        likeCountEl.className = 'px-2 py-0.5 rounded-full bg-white/25 text-white text-xs font-extrabold';
+      } else {
+        likeBtn.className = 'manga-btn rounded-2xl bg-white dark:bg-ink-card text-ink dark:text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer';
+        likeCountEl.className = 'px-2 py-0.5 rounded-full bg-sakura-100 dark:bg-white/10 text-sakura-600 dark:text-pink-200 text-xs font-extrabold';
+      }
+
+      // Update Dislike button state
+      const dislikeBtn = document.getElementById('dislikeBtn');
+      const dislikeCountEl = document.getElementById('dislikeCount');
+      dislikeCountEl.textContent = String(dislikes);
+      dislikeBtn.setAttribute('aria-pressed', myVote === 'dislike' ? 'true' : 'false');
+      if (myVote === 'dislike') {
+        dislikeBtn.className = 'manga-btn rounded-2xl bg-gradient-to-r from-indigo-500 to-slate-700 text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer';
+        dislikeCountEl.className = 'px-2 py-0.5 rounded-full bg-white/25 text-white text-xs font-extrabold';
+      } else {
+        dislikeBtn.className = 'manga-btn rounded-2xl bg-white dark:bg-ink-card text-ink dark:text-white font-display font-bold text-sm px-5 py-2.5 flex items-center gap-2 cursor-pointer';
+        dislikeCountEl.className = 'px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-200 text-xs font-extrabold';
+      }
+
+      // Update ratio bar
+      const ratioWrap = document.getElementById('voteRatioWrap');
+      const ratioLike = document.getElementById('voteRatioLike');
+      const summaryText = document.getElementById('voteSummaryText');
+      if (totalVotes > 0) {
+        const likePct = Math.round((likes / totalVotes) * 100);
+        ratioWrap.classList.remove('hidden');
+        ratioLike.style.width = `${likePct}%`;
+        summaryText.textContent = `${likePct}% liked • ${totalVotes} ${totalVotes === 1 ? 'reaction' : 'reactions'}`;
+      } else {
+        ratioWrap.classList.add('hidden');
+      }
+
+      // Filter and sort comments (newest first) in JS memory
+      const storyComments = state.storyComments
+        .filter((c) => c.storyId === storyKey)
+        .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+
+      document.getElementById('commentCountBadge').textContent = String(storyComments.length);
+      const list = document.getElementById('commentsList');
+
+      if (!storyComments.length) {
+        list.innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-ink/15 dark:border-white/15 p-6 text-center space-y-1">
+            <div class="text-2xl">💬</div>
+            <p class="font-display font-bold text-sm">No comments yet</p>
+            <p class="text-xs font-semibold text-slate-400 dark:text-slate-500">Be the first to share what you thought!</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = storyComments.map((c) => {
+        const displayName = String(c.author || 'Anonymous').trim() || 'Anonymous';
+        const avatar = getCommentAvatar(displayName);
+        const canDelete = state.ownerUnlocked || (c.authorUid && c.authorUid === state.currentUid);
+        const isConfirming = state.pendingDeleteCommentId === c.id;
+        const timeLabel = formatCommentTime(c.createdAt);
+
+        return `
+          <div class="rounded-2xl bg-sakura-50/70 dark:bg-ink-night border-2 border-ink/15 dark:border-white/15 p-4 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br ${avatar.gradient} text-white font-display font-bold text-sm flex items-center justify-center shrink-0 border-2 border-ink/20 dark:border-white/25">
+              ${escapeHtml(avatar.label)}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span class="font-display font-bold text-sm truncate">${escapeHtml(displayName)}</span>
+                  ${avatar.isAnon ? '<span class="px-2 py-0.5 rounded-full bg-sakura-100 dark:bg-white/10 text-sakura-600 dark:text-pink-200 text-[10px] font-extrabold uppercase tracking-wide">Guest</span>' : ''}
+                  <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">• ${escapeHtml(timeLabel)}</span>
+                </div>
+                ${canDelete ? `
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${isConfirming ? `
+                      <button type="button" data-comment-action="confirm-delete" data-comment-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-display font-bold text-[11px] cursor-pointer">Confirm</button>
+                      <button type="button" data-comment-action="cancel-delete" data-comment-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-ink-card font-display font-bold text-[11px] cursor-pointer">No</button>
+                    ` : `
+                      <button type="button" data-comment-action="delete" data-comment-id="${escapeHtml(c.id)}" class="px-2 py-1 rounded-lg border border-rose-300/70 text-rose-500 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-display font-bold text-[11px] cursor-pointer">Delete</button>
+                    `}
+                  </div>
+                ` : ''}
+              </div>
+              <p class="text-sm font-semibold leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(c.text)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button[data-comment-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-comment-action');
+          const id = btn.getAttribute('data-comment-id') || '';
+          if (action === 'delete') {
+            state.pendingDeleteCommentId = id;
+            renderStoryFeedback();
+          } else if (action === 'cancel-delete') {
+            state.pendingDeleteCommentId = '';
+            renderStoryFeedback();
+          } else if (action === 'confirm-delete') {
+            handleDeleteComment(id);
+          }
+        });
+      });
+    }
+
+    async function handleVoteClick(voteType) {
+      const storyKey = getActiveStoryKey();
+      if (!storyKey || state.isVoting) return;
+
+      const { myVote } = getStoryFeedbackCounts(storyKey);
+      const removing = myVote === voteType;
+      triggerVoteBounce(voteType === 'like' ? 'likeBtn' : 'dislikeBtn');
+      state.isVoting = true;
+
+      try {
+        if (state.cloudReady && state.cloudBackend) {
+          if (removing) await state.cloudBackend.removeVote(storyKey);
+          else await state.cloudBackend.setVote(storyKey, voteType);
+        } else {
+          state.storyVotes = state.storyVotes.filter(
+            (v) => !(v.storyId === storyKey && v.uid === state.currentUid)
+          );
+          if (!removing) {
+            state.storyVotes.push({
+              id: `${storyKey}__${state.currentUid}`,
+              storyId: storyKey,
+              uid: state.currentUid,
+              vote: voteType,
+              updatedAt: Date.now(),
+            });
+          }
+          renderStoryFeedback();
+          renderStoryGrid();
+        }
+      } catch (err) {
+        console.error('Vote error:', err);
+        showToast('Could not save your reaction right now.', true);
+      } finally {
+        state.isVoting = false;
+      }
+    }
+
+    async function handleCommentSubmit(e) {
+      e.preventDefault();
+      const storyKey = getActiveStoryKey();
+      if (!storyKey || state.isPostingComment) return;
+
+      const nameEl = document.getElementById('commentNameInput');
+      const textEl = document.getElementById('commentTextInput');
+      const errEl = document.getElementById('commentError');
+      const submitBtn = document.getElementById('commentSubmitBtn');
+
+      const rawName = (nameEl.value || '').trim().slice(0, 32);
+      const author = rawName || 'Anonymous';
+      const text = (textEl.value || '').trim().slice(0, 600);
+
+      if (!text) {
+        errEl.textContent = 'Please write a comment before posting.';
+        errEl.classList.remove('hidden');
+        textEl.focus();
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      state.isPostingComment = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Posting...';
+
+      try {
+        if (state.cloudReady && state.cloudBackend) {
+          await state.cloudBackend.addComment(storyKey, author, text);
+        } else {
+          state.storyComments.unshift({
+            id: `cmt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+            storyId: storyKey,
+            author,
+            text,
+            createdAt: Date.now(),
+            authorUid: state.currentUid,
+          });
+          renderStoryFeedback();
+          renderStoryGrid();
+        }
+        state.lastCommentName = rawName;
+        textEl.value = '';
+        document.getElementById('commentCharCount').textContent = '0 / 600';
+        showToast(rawName ? `Comment posted as ${rawName}!` : 'Comment posted anonymously!');
+      } catch (err) {
+        console.error('Comment error:', err);
+        errEl.textContent = 'Could not post your comment right now. Please try again.';
+        errEl.classList.remove('hidden');
+      } finally {
+        state.isPostingComment = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '💬 Post Comment';
+      }
+    }
+
+    async function handleDeleteComment(commentId) {
+      const target = state.storyComments.find((c) => c.id === commentId);
+      if (!target) return;
+      const canDelete = state.ownerUnlocked || (target.authorUid && target.authorUid === state.currentUid);
+      if (!canDelete) return;
+
+      state.pendingDeleteCommentId = '';
+      try {
+        if (state.cloudReady && state.cloudBackend) {
+          await state.cloudBackend.deleteComment(commentId);
+        } else {
+          state.storyComments = state.storyComments.filter((c) => c.id !== commentId);
+          renderStoryFeedback();
+          renderStoryGrid();
+        }
+        showToast('Comment removed.');
+      } catch (err) {
+        console.error('Delete comment error:', err);
+        showToast('Could not remove that comment.', true);
+      }
+    }
+
+    // Bridge called automatically when live cloud syncing connects
+    window.onKiraCloudReady = function (backend) {
+      if (!backend || state.cloudReady) return;
+      state.cloudBackend = backend;
+      state.cloudReady = true;
+      if (backend.uid) state.currentUid = backend.uid;
+      renderFeedbackStatusBadge();
+
+      backend.subscribe({
+        onComments: (list) => {
+          state.storyComments = Array.isArray(list) ? list : [];
+          renderStoryGrid();
+          if (state.activeStoryIndex >= 0) renderStoryFeedback();
+        },
+        onVotes: (list) => {
+          state.storyVotes = Array.isArray(list) ? list : [];
+          renderStoryGrid();
+          if (state.activeStoryIndex >= 0) renderStoryFeedback();
+        },
+        onError: (msg) => {
+          console.warn('Cloud feedback listener issue:', msg);
+        },
+      });
+    };
 
     // =========================================================================
     // OWNER WRITING GUI LOGIC
@@ -1798,6 +2294,7 @@
       try { localStorage.setItem(PIN_STORAGE_KEY, state.ownerPinHash); } catch (_) {}
       state.ownerUnlocked = true;
       showOwnerView('studio');
+      if (state.activeStoryIndex >= 0) renderStoryFeedback();
       if (!state.ghConfig) {
         document.getElementById('ghConfigPanel').classList.remove('hidden');
         const autoRepo = autoDetectGitHubRepo();
@@ -1817,14 +2314,17 @@
       err.classList.add('hidden');
       state.ownerUnlocked = true;
       showOwnerView('studio');
+      if (state.activeStoryIndex >= 0) renderStoryFeedback();
       showToast('Welcome back! Writer unlocked.');
     }
 
     function lockOwnerStudio() {
       state.ownerUnlocked = false;
       state.pendingDeleteIndex = -1;
+      state.pendingDeleteCommentId = '';
       resetStoryForm();
       updateOwnerBadges();
+      if (state.activeStoryIndex >= 0) renderStoryFeedback();
       closeOwnerModal();
       showToast('Writer locked.');
     }
@@ -2195,6 +2695,23 @@
       if (loading) loading.classList.add('hidden');
       const toasts = clone.querySelector('#toastContainer');
       if (toasts) toasts.innerHTML = '';
+      const commentsList = clone.querySelector('#commentsList');
+      if (commentsList) commentsList.innerHTML = '';
+      const commentCount = clone.querySelector('#commentCountBadge');
+      if (commentCount) commentCount.textContent = '0';
+      const commentErr = clone.querySelector('#commentError');
+      if (commentErr) commentErr.classList.add('hidden');
+      const commentChars = clone.querySelector('#commentCharCount');
+      if (commentChars) commentChars.textContent = '0 / 600';
+      ['commentNameInput', 'commentTextInput'].forEach((id) => {
+        const el = clone.querySelector(`#${id}`);
+        if (el) {
+          if (el.tagName === 'TEXTAREA') el.textContent = '';
+          else el.setAttribute('value', '');
+        }
+      });
+      const voteRatioWrap = clone.querySelector('#voteRatioWrap');
+      if (voteRatioWrap) voteRatioWrap.classList.add('hidden');
       const canvas = clone.querySelector('#petalCanvas');
       if (canvas) {
         canvas.removeAttribute('width');
@@ -2366,6 +2883,15 @@
       });
       window.addEventListener('scroll', updateProgressBar, { passive: true });
 
+      // Reader Reactions & Anonymous Comments
+      document.getElementById('likeBtn').addEventListener('click', () => handleVoteClick('like'));
+      document.getElementById('dislikeBtn').addEventListener('click', () => handleVoteClick('dislike'));
+      document.getElementById('commentForm').addEventListener('submit', handleCommentSubmit);
+      document.getElementById('commentTextInput').addEventListener('input', (e) => {
+        const len = String(e.target.value || '').length;
+        document.getElementById('commentCharCount').textContent = `${len} / 600`;
+      });
+
       // Owner Access & Modal Controls
       document.getElementById('openOwnerBtn').addEventListener('click', openOwnerModal);
       document.getElementById('ownerActivePill').addEventListener('click', openOwnerModal);
@@ -2471,11 +2997,134 @@
         wireEvents();
         showAgeGate();
         initPetals();
+        renderFeedbackStatusBadge();
+        if (window.KiraCloudBackend && !state.cloudReady) {
+          window.onKiraCloudReady(window.KiraCloudBackend);
+        }
         // Pull latest published stories from GitHub automatically
         fetchRemoteStories(false);
       } catch (err) {
         console.error('Startup error:', err);
       }
+    });
+  </script>
+
+  <!-- ==================== OPTIONAL LIVE CLOUD SYNC FOR LIKES & COMMENTS ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    function resolveCloudConfig() {
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          return typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        }
+      } catch (err) {
+        console.warn("Could not parse environment cloud config:", err);
+      }
+      if (window.KIRA_CLOUD_CONFIG && window.KIRA_CLOUD_CONFIG.apiKey && window.KIRA_CLOUD_CONFIG.projectId) {
+        return window.KIRA_CLOUD_CONFIG;
+      }
+      return null;
+    }
+
+    function sanitizeDocKey(str) {
+      return String(str || "story").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 80);
+    }
+
+    async function initCloudFeedback() {
+      const config = resolveCloudConfig();
+      if (!config) return; // Stays cleanly in preview mode until configured
+
+      const appId = typeof __app_id !== "undefined" && __app_id ? String(__app_id) : "kiratales-default";
+      const app = initializeApp(config);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // RULE 3: Authenticate FIRST (custom token priority, else anonymous — zero login UI!)
+      if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+
+      const user = auth.currentUser;
+      if (!user) return;
+
+      // RULE 1: Strict public data collection paths
+      const commentsCol = collection(db, "artifacts", appId, "public", "data", "storyComments");
+      const votesCol = collection(db, "artifacts", appId, "public", "data", "storyVotes");
+
+      const backend = {
+        uid: user.uid,
+        subscribe({ onComments, onVotes, onError }) {
+          if (!auth.currentUser) return;
+          // RULE 2: Simple collection listeners only — sort/filter happens in JS memory
+          onSnapshot(
+            commentsCol,
+            (snap) => {
+              const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              onComments(items);
+            },
+            (err) => {
+              console.error("Comments sync error:", err);
+              if (onError) onError(err.message || "Comments sync failed");
+            }
+          );
+          onSnapshot(
+            votesCol,
+            (snap) => {
+              const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              onVotes(items);
+            },
+            (err) => {
+              console.error("Votes sync error:", err);
+              if (onError) onError(err.message || "Votes sync failed");
+            }
+          );
+        },
+        async addComment(storyId, author, text) {
+          if (!auth.currentUser) throw new Error("Not signed in");
+          await addDoc(commentsCol, {
+            storyId: String(storyId),
+            author: String(author || "Anonymous").slice(0, 32),
+            text: String(text || "").slice(0, 600),
+            createdAt: Date.now(),
+            authorUid: auth.currentUser.uid,
+          });
+        },
+        async setVote(storyId, vote) {
+          if (!auth.currentUser) throw new Error("Not signed in");
+          const voteDocId = `${sanitizeDocKey(storyId)}__${auth.currentUser.uid}`;
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "storyVotes", voteDocId), {
+            storyId: String(storyId),
+            uid: auth.currentUser.uid,
+            vote: vote === "dislike" ? "dislike" : "like",
+            updatedAt: Date.now(),
+          });
+        },
+        async removeVote(storyId) {
+          if (!auth.currentUser) throw new Error("Not signed in");
+          const voteDocId = `${sanitizeDocKey(storyId)}__${auth.currentUser.uid}`;
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "storyVotes", voteDocId));
+        },
+        async deleteComment(commentId) {
+          if (!auth.currentUser) throw new Error("Not signed in");
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "storyComments", String(commentId)));
+        },
+      };
+
+      window.KiraCloudBackend = backend;
+      if (typeof window.onKiraCloudReady === "function") {
+        window.onKiraCloudReady(backend);
+      }
+    }
+
+    initCloudFeedback().catch((err) => {
+      console.warn("Cloud feedback inactive (running in preview mode):", err);
     });
   </script>
 </body>
